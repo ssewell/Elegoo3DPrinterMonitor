@@ -1,4 +1,4 @@
-import 'webpack-dev-server';
+/// <reference types="webpack-dev-server" />
 import path from 'path';
 import fs from 'fs';
 import webpack from 'webpack';
@@ -48,7 +48,7 @@ const configuration: webpack.Configuration = {
   target: ['web', 'electron-renderer'],
 
   entry: [
-    `webpack-dev-server/client?http://localhost:${port}/dist`,
+    `webpack-dev-server/client/index.js?http://localhost:${port}/dist`,
     'webpack/hot/only-dev-server',
     path.join(webpackPaths.srcRendererPath, 'index.tsx'),
   ],
